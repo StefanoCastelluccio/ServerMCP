@@ -1,0 +1,15 @@
+{
+  "baseUrl": "http://localhost:8080/rest",
+  "apiKey": "",
+  "username": "admin",
+  "password": "admin",
+  "domains": {
+    "default": "AED"
+  },
+  "server": {
+    "name": "CAST Dashboards MCP Server",
+    "description": "Provides access to CAST Dashboards REST API",
+    "maxRetries": 3,
+    "timeout": 30000
+  }
+}

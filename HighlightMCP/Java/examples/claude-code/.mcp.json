@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "highlight": {
+      "type": "http",
+      "url": "http://127.0.0.1:8765/mcp",
+      "headers": {
+        "Authorization": "Bearer ${HIGHLIGHT_MCP_KEY}",
+        "domain": "${HIGHLIGHT_DOMAIN}"
+      }
+    }
+  }
+}

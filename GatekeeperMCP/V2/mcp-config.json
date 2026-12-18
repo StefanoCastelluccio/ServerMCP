@@ -1,0 +1,70 @@
+{
+  "$schema": "https://modelcontextprotocol.io/schemas/mcp-config.json",
+  "description": "Configuration variants for CAST Dashboards MCP Server",
+  "serverInfo": {
+    "name": "CAST Dashboards API",
+    "version": "1.0.0",
+    "homepage": "https://doc.castsoftware.com/export/DASHBOARDS/2.12",
+    "httpEndpoint": "http://127.0.0.1:3100/mcp"
+  },
+  "variants": {
+    "vscode": {
+      "note": "Use this in VS Code MCP server settings when HTTP transport is supported.",
+      "mcpServers": {
+        "cast-dashboards": {
+          "transport": "streamable-http",
+          "url": "http://127.0.0.1:3100/mcp",
+          "env": {
+            "NODE_ENV": "production"
+          },
+          "metadata": {
+            "displayName": "CAST Dashboards API",
+            "description": "Access CAST Dashboards REST API v2.12 - health metrics, violations, quality indicators",
+            "version": "1.0.0",
+            "homepage": "https://doc.castsoftware.com/export/DASHBOARDS/2.12"
+          }
+        }
+      }
+    },
+    "antigravity": {
+      "note": "HTTP variant for Antigravity MCP integrations.",
+      "mcpServers": {
+        "cast-dashboards": {
+          "transport": "streamable-http",
+          "url": "http://127.0.0.1:3100/mcp",
+          "headers": {},
+          "metadata": {
+            "displayName": "CAST Dashboards API",
+            "description": "Access CAST Dashboards REST API v2.12 - health metrics, violations, quality indicators",
+            "version": "1.0.0"
+          }
+        }
+      }
+    },
+    "claude": {
+      "note": "Preferred HTTP variant plus stdio fallback for clients that do not yet support HTTP MCP.",
+      "http": {
+        "mcpServers": {
+          "cast-dashboards": {
+            "transport": "streamable-http",
+            "url": "http://127.0.0.1:3100/mcp"
+          }
+        }
+      },
+      "stdioFallback": {
+        "mcpServers": {
+          "cast-dashboards": {
+            "command": "node",
+            "args": [
+              "c:\\Users\\SCS\\OneDrive - CAST\\DEV\\GatekeeperMCP\\build\\index.js"
+            ],
+            "cwd": "c:\\Users\\SCS\\OneDrive - CAST\\DEV\\GatekeeperMCP",
+            "env": {
+              "NODE_ENV": "production"
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,30 @@
+<!--
+  WinSW service definition for the Highlight MCP Server.
+  install.bat turns this template into highlight-mcp-service.xml (it substitutes @JAVA_EXE@).
+  WinSW reference: https://github.com/winsw/winsw/blob/v2.12.0/doc/xmlConfigFile.md
+-->
+<service>
+  <id>HighlightMcpServer</id>
+  <name>Highlight MCP Server</name>
+  <description>MCP (Model Context Protocol) server exposing the CAST Highlight REST API to AI agents over HTTP.</description>
+
+  <executable>@JAVA_EXE@</executable>
+  <!-- Configuration is read from %BASE%\config\application.yml (Spring Boot picks ./config/ up automatically). -->
+  <arguments>-Xms128m -Xmx512m -Dfile.encoding=UTF-8 -Dhighlight.service=true -jar "%BASE%\highlight-mcp-server.jar"</arguments>
+  <workingdirectory>%BASE%</workingdirectory>
+
+  <startmode>Automatic</startmode>
+  <delayedAutoStart>true</delayedAutoStart>
+  <stoptimeout>20 sec</stoptimeout>
+
+  <onfailure action="restart" delay="10 sec"/>
+  <onfailure action="restart" delay="30 sec"/>
+  <onfailure action="restart" delay="60 sec"/>
+  <resetfailure>1 hour</resetfailure>
+
+  <log mode="roll-by-size">
+    <sizeThreshold>10240</sizeThreshold>
+    <keepFiles>8</keepFiles>
+  </log>
+  <logpath>%BASE%\logs</logpath>
+</service>

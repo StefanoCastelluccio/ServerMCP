@@ -1,0 +1,22 @@
+{
+  "mcp.servers": {
+    "cast-dashboards": {
+      "command": "node",
+      "args": [
+        "build/index.js"
+      ],
+      "cwd": "${workspaceFolder}",
+      "env": {
+        "NODE_ENV": "production"
+      }
+    }
+  },
+  "files.exclude": {
+    "node_modules": true,
+    "build": false
+  },
+  "search.exclude": {
+    "node_modules": true,
+    "build": true
+  }
+}

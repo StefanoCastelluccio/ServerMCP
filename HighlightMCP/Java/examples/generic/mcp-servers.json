@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "highlight": {
+      "transport": "streamable-http",
+      "url": "http://127.0.0.1:8765/mcp",
+      "headers": {
+        "Authorization": "Bearer REPLACE_WITH_MCP_API_KEY",
+        "domain": "REPLACE_WITH_HIGHLIGHT_DOMAIN"
+      }
+    }
+  }
+}

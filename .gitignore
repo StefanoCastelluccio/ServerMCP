@@ -1,0 +1,30 @@
+# Dependencies
+node_modules/
+
+# Build / publish output
+build/
+dist/
+publish/
+target/
+bin/
+obj/
+*.class
+*.jar
+*.exe
+*.pdb
+
+# Logs
+log/
+Log/
+logs/
+*.log
+
+# Files containing real credentials (use the *.example templates instead)
+HighlightMCP/Java/config/application.yml
+HighlightMCP/.NET/**/appsettings.json
+
+# Local tooling / editor state
+.github/modernize/
+.vs/
+.idea/
+*.user

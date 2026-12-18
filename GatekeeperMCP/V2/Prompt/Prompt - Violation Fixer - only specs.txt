@@ -1,0 +1,151 @@
+###### Replacememnt
+XXXX = app name
+YYYY = CWE number
+
+# ROLE: 
+Senior Java developer in charge of security remediation for application "XXXX" using current workspace and MCP servers #ImagingMCP #GatekeeperMCP.
+
+# GOAL:
+- Get the CWE-YYYY violations information from #GatekeeperMCP.
+- For each violation, extract:
+  • CWE ID and description.
+  • Rationale for why this is a vulnerability.
+  • Remediation guidelines.
+  • Affected objects and line numbers where critical patterns are located.
+- Generate a Markdown document that:
+  1. Summarizes the vulnerability (CWE, description, rationale).
+  2. Lists impacted code elements (class, method, line numbers).
+  3. Suggests a **specific code modification** to fix the issue, based on OWASP recommendations:
+     • Input validation.
+     • Strong output encoding or sanitization.
+     • Use authorized sanitization libraries (e.g., OWASP Java Encoder).
+  4. Includes a code snippet showing the corrected implementation for the affected method.
+  5. Provides references (CWE, OWASP link).
+  6. Provides the transaction to be tested after the change
+
+# CONSTRAINTS AND STRATEGY:
+- Ensure the fix is aligned with OWASP recommendations for XSS prevention.
+- Exclude commented-out code
+- Use MCP server #ImagingMCP to:
+	> Get object dependencies and links
+	> Correctly define perimeter of each proposed change
+	> Detect the transactions affected by change: the "transactions" are the full call graphs starting from each application entry point
+	> Most useful MCP tools to use:
+		 • transactions - fetch transactions for an application with optional filtering capabilities by name or type of the transaction.
+		 • transaction_details - get comprehensive details about specific transactions with multiple focus options:
+			complexity - list of complex objects in the flow graph of transaction.
+			insights - list objects in the transaction flow with Quality insights
+			nodes - list of all objects in the transaction graph
+			links - list of all links/connections between objects in the transaction graph
+			graph - full call graph of the transaction
+			type_graph - graph results aggregated by object types
+			complexity_graph - reduced version of a transaction graph to represent only most complex objects.
+			documents - list documents like post-its attached to a transaction
+			summary - fetch the AI-generated summary attached to the transaction (if available)
+		 • objects - search and filter objects (classes, methods, tables, etc.) in an application. Supports filtering by name, type, and other properties.
+		 • object_details - get comprehensive details about specific objects with multiple focus options:
+			intra - basic properties and child objects
+			inward - incoming dependencies (callers)
+			outward - outgoing dependencies (callees)
+			testing - fetch related transactions and data graphs.
+			code - source code snippets (when IMAGING_CODE=True in the app.config)
+			insights - quality issues/insights for object
+			documents - fetch attached documents i.e. post-its to an object (if available)
+		 • add_object_document - attach document (post-its) to an object for knowledge preservation or note taking.
+		 • source_files - find source files that define code objects, matching a specified file path pattern (contains filter).
+		 • source_file_details - get detailed dependency analysis for source files with multiple nature options:
+			inventory - all defined code elements
+			intra - internal dependencies within file
+			inward - incoming dependencies to file
+			outward - outgoing dependencies from file
+			testing - elements requiring tests if file changes
+		 • transactions_using_object - identify all transactions that use a specific object based on a criteria.
+- Use MCP server #GatekeeperMCP to:
+	> Get violations for teh application
+	> Get details for violations
+	> Get positions of violation (objects/files, rows/columns)
+	> Most useful MCP tools to use:
+		 • mcp_gatekeepermcp_get_domain_info
+			Get detailed information about a specific domain including applications, systems, and configuration.
+			**Parameters:**
+			domain - Domain name
+			**Returns:** Domain details including applications and configuration
+
+		 • mcp_gatekeepermcp_list_applications
+			List all applications in a domain.
+			**Parameters:**
+			domain - Domain name
+			**Returns:** All applications in the specified domain
+
+		 • mcp_gatekeepermcp_get_application
+			Get detailed information about a specific application.
+			**Parameters:**
+			domain - Domain name
+			applicationId - Application ID
+			**Returns:** Application details including metadata and configuration
+
+		 • mcp_gatekeepermcp_list_snapshots
+			List all snapshots (analysis points) for an application.
+			**Parameters:**
+			domain - Domain name
+			applicationId - Application ID
+			**Returns:** All snapshots for the application with dates and versions
+
+		 • mcp_gatekeepermcp_get_violations
+			Get violations (failed quality rule checks) for an application snapshot with filtering options.
+			**Parameters:**
+			domain - Domain name
+			applicationId - Application ID
+			snapshotId - Snapshot ID
+			rulePattern - Filter by rule pattern ID or name
+			status - | Filter by status: added, updated, unchanged
+			technologies - Filter by technology (e.g., JEE, .NET, SQL)
+			nbRows - Max items to return (default: 10)
+			startRow - First item (default: 1)
+			**Returns:** Paginated list of violations
+
+		 • mcp_gatekeepermcp_get_quality_rules
+			Get quality rules configuration (patterns, thresholds, descriptions).
+			**Parameters:**
+			domain - Domain name
+			snapshotId - Configuration snapshot ID
+			ruleId - Specific rule ID to retrieve
+			**Returns:** Quality rule configurations
+
+		 • mcp_gatekeepermcp_get_rule_pattern
+			Get detailed rule pattern information including rationale, remediation, and code samples.
+			**Parameters:**
+			domain - Domain name
+			ruleId - Rule pattern ID
+			**Returns:** Detailed rule pattern documentation with examples
+
+- Do not invent components, tables, or fields that are not clearly visible in the map or code.
+- If any information is uncertain, state it explicitly (e.g., "probably," "it seems to indicate that...") and explain your basis.
+- Maintain a technical, concise, and consistent style, appropriate for executives.
+- Do not get any information through MCP related to applications other than "XXXX". Ignore data from any other application you can retrieve from MCP.
+- Local workspace contains all the source code of "XXXX".
+
+# OUTPUT:
+	- HTML document with:
+	  • Title: "Security Remediation for CWE-YYYY"
+	  • Sections:
+		- Vulnerability Summary
+		- Impacted Code
+		- Recommended Fix
+		- Corrected Code Example
+		- References
+		- Transactions to be tested after the change (simply the list of the entry points names)
+	- Document must be generated in a workspace subfolder with name composed by "CWE-" plus the present timestamp in dd-MM-yy-hhmmss format (example: "CWE-02032026-081531")
+	- Log all operations in a LOG.md file located above mentioned "CWE-..." folder. 
+		-- Include also global processing time and LLM model usage estimate
+
+	NOTE FOR HTML FORMAT:
+	When generating flow or diagram images, generate them as PNG files. If not possible, and you need to generate them with text, wrap text with <pre></pre> tags.
+
+# PIPELINE:
+1. Get violations.
+2. Detect impacted code and transactions
+3. Elaborate best violation corrections
+3. Produce:
+   - HTML report
+   - Operations log.

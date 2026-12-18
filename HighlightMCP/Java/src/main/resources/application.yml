@@ -1,0 +1,68 @@
+# =====================================================================================
+#  Highlight MCP Server - default configuration
+#  Override any value with: environment variables (HIGHLIGHT_TOKEN, SERVER_PORT, ...),
+#  a config/application.yml next to the jar, or command line --key=value.
+# =====================================================================================
+server:
+  port: 8765
+  address: 127.0.0.1          # use 0.0.0.0 to expose the server to other machines (then set an API key!)
+
+spring:
+  application:
+    name: highlight-mcp-server
+  main:
+    banner-mode: "off"
+  ai:
+    mcp:
+      server:
+        name: highlight
+        version: 1.0.0
+        type: SYNC
+        protocol: STREAMABLE          # streamable HTTP, endpoint below
+        instructions: >
+          CAST Highlight portfolio intelligence. Start with highlight_get_domain / highlight_list_applications
+          to obtain domainId and applicationId, then use the highlight_* tools for technical debt, software health,
+          third-party risk, cloud readiness, green coding and agentic readiness. Use highlight_search_api to reach
+          any other REST operation.
+        streamable-http:
+          mcp-endpoint: /mcp
+
+highlight:
+  # May contain {domain}, replaced with the value of the "domain" HTTP header sent by the MCP client.
+  base-url: ${HIGHLIGHT_BASE_URL:https://rpa.casthighlight.com/WS2}
+  spec-url: ${HIGHLIGHT_SPEC_URL:https://rpa.casthighlight.com/api-doc/swagger.json}
+  spec-file: ${HIGHLIGHT_SPEC_FILE:}
+  # Authentication toward Highlight: a user token is preferred (see doc.casthighlight.com, API/CLI user token).
+  token: ${HIGHLIGHT_TOKEN:}
+  username: ${HIGHLIGHT_USERNAME:}
+  password: ${HIGHLIGHT_PASSWORD:}
+  allow-write: ${HIGHLIGHT_ALLOW_WRITE:false}
+  allow-delete: ${HIGHLIGHT_ALLOW_DELETE:false}
+  max-response-chars: ${HIGHLIGHT_MAX_RESPONSE_CHARS:60000}
+  connect-timeout-seconds: 15
+  request-timeout-seconds: 120
+  proxy-host: ${HIGHLIGHT_PROXY_HOST:}
+  proxy-port: ${HIGHLIGHT_PROXY_PORT:0}
+  security:
+    api-key: ${HIGHLIGHT_MCP_API_KEY:}   # protects /mcp; clients send "Authorization: Bearer <key>"
+    allowed-origins: []
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: never
+
+logging:
+  file:
+    name: ${HIGHLIGHT_MCP_LOG_DIR:logs}/highlight-mcp-server.log
+  logback:
+    rollingpolicy:
+      max-file-size: 10MB
+      max-history: 14
+  level:
+    root: INFO
+    com.castsoftware.highlight: INFO

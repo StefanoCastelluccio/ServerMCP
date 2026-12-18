@@ -1,0 +1,20 @@
+{
+  "mcpServers": {
+    "highlight": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "mcp-remote",
+        "http://127.0.0.1:8765/mcp",
+        "--header",
+        "Authorization:${HIGHLIGHT_MCP_AUTH}",
+        "--header",
+        "domain:${HIGHLIGHT_DOMAIN}"
+      ],
+      "env": {
+        "HIGHLIGHT_MCP_AUTH": "Bearer REPLACE_WITH_MCP_API_KEY",
+        "HIGHLIGHT_DOMAIN": "REPLACE_WITH_HIGHLIGHT_DOMAIN"
+      }
+    }
+  }
+}

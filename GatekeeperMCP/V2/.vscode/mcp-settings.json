@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "cast-dashboards": {
+      "command": "node",
+      "args": ["build/index.js"],
+      "cwd": "c:\\Users\\SCS\\OneDrive - CAST\\DEV\\EngineeringMCP",
+      "env": {
+        "NODE_ENV": "production"
+      },
+      "disabled": false
+    }
+  }
+}

@@ -1,0 +1,40 @@
+# CAST Dashboards MCP Server Configuration Template
+
+# 1. Update the baseUrl to point to your CAST Dashboards REST API
+#    Example: http://localhost:8080/CAST-RESTAPI/rest
+#    Example: https://cast-server.company.com:8443/CAST-RESTAPI/rest
+
+# 2. Choose your authentication method:
+#    Option A: API Key (recommended)
+#      - Set "apiKey" to your API key
+#      - Leave "username" and "password" empty
+#    
+#    Option B: Basic Authentication
+#      - Set "username" and "password"
+#      - Leave "apiKey" empty
+
+# 3. Set the default domain
+#    - Usually "AAD" for Analytics/Health Dashboard
+#    - Or "AED" for Engineering Dashboard
+
+{
+  "baseUrl": "http://localhost:8080/CAST-RESTAPI/rest",
+  "apiKey": "",
+  "username": "cast",
+  "password": "cast",
+  "domains": {
+    "default": "AAD"
+  },
+  "server": {
+    "name": "CAST Dashboards MCP Server",
+    "description": "Provides access to CAST Dashboards REST API",
+    "version": "1.0.0",
+    "maxRetries": 3,
+    "timeout": 30000
+  },
+  "http": {
+    "host": "127.0.0.1",
+    "port": 3100,
+    "path": "/mcp"
+  }
+}

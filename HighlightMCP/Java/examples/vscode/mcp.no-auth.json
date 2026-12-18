@@ -1,0 +1,19 @@
+{
+  // Minimal setup: server bound to 127.0.0.1 and no highlight.security.api-key configured
+  "servers": {
+    "highlight": {
+      "type": "http",
+      "url": "http://127.0.0.1:8765/mcp",
+      "headers": {
+        "domain": "${input:highlight-domain}"
+      }
+    }
+  },
+  "inputs": [
+    {
+      "type": "promptString",
+      "id": "highlight-domain",
+      "description": "Highlight domain, replaces {domain} in highlight.base-url (e.g. acme)"
+    }
+  ]
+}

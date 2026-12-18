@@ -1,0 +1,7 @@
+target/
+logs/
+config/application.yml
+highlight-mcp-service.exe
+highlight-mcp-service.xml
+*.iml
+.idea/

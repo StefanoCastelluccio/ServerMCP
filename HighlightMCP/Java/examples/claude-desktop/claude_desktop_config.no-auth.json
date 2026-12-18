@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "highlight": {
+      "command": "npx",
+      "args": ["-y", "mcp-remote", "http://127.0.0.1:8765/mcp", "--header", "domain:${HIGHLIGHT_DOMAIN}"],
+      "env": { "HIGHLIGHT_DOMAIN": "REPLACE_WITH_HIGHLIGHT_DOMAIN" }
+    }
+  }
+}

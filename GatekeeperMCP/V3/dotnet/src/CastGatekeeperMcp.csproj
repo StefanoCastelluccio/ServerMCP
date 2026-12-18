@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>castgatekeeper-mcp</AssemblyName>
+    <RootNamespace>CastGatekeeperMcp</RootNamespace>
+    <!-- Windows x64 self-contained single-file executable -->
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>true</SelfContained>
+    <PublishSingleFile>true</PublishSingleFile>
+    <PublishReadyToRun>true</PublishReadyToRun>
+    <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+    <!-- Suppress InvariantGlobalization trimming warning for self-contained -->
+    <InvariantGlobalization>false</InvariantGlobalization>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Windows Service lifetime integration -->
+    <PackageReference Include="Microsoft.Extensions.Hosting.WindowsServices" Version="8.0.0" />
+    <!-- Official Microsoft MCP .NET SDK with ASP.NET Core HTTP transport -->
+    <!-- Check https://www.nuget.org/packages/ModelContextProtocol.AspNetCore for latest version -->
+    <PackageReference Include="ModelContextProtocol.AspNetCore" Version="0.1.0-preview.12" />
+    <!-- Structured logging -->
+    <PackageReference Include="Serilog.AspNetCore" Version="8.0.3" />
+    <PackageReference Include="Serilog.Sinks.File" Version="6.0.0" />
+  </ItemGroup>
+
+</Project>

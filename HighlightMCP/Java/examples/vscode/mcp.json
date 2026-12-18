@@ -1,0 +1,26 @@
+{
+  // Workspace file: .vscode/mcp.json   (or run "MCP: Open User Configuration" for a global setup)
+  "servers": {
+    "highlight": {
+      "type": "http",
+      "url": "http://127.0.0.1:8765/mcp",
+      "headers": {
+        "Authorization": "Bearer ${input:highlight-mcp-key}",
+        "domain": "${input:highlight-domain}"
+      }
+    }
+  },
+  "inputs": [
+    {
+      "type": "promptString",
+      "id": "highlight-mcp-key",
+      "description": "API key of the Highlight MCP server (highlight.security.api-key)",
+      "password": true
+    },
+    {
+      "type": "promptString",
+      "id": "highlight-domain",
+      "description": "Highlight domain, replaces {domain} in highlight.base-url (e.g. acme)"
+    }
+  ]
+}

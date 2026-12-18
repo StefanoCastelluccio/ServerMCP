@@ -1,0 +1,19 @@
+{
+  // VS Code MCP configuration — copy/merge into:
+  // %APPDATA%\Code\User\mcp.json
+  //
+  // This configures the HighlightMCP server as an SSE-based MCP server
+  // accessible to GitHub Copilot and other VS Code MCP clients.
+  //
+  // The server must be running (either as a Windows service or via
+  // dotnet run) before VS Code can connect to it.
+
+  "servers": {
+    "highlight": {
+      "type": "sse",
+      "url": "http://localhost:5050/sse",
+      "label": "CAST Highlight",
+      "description": "CAST Highlight REST API tools — software health, cloud readiness, green coding, OSS risks, AI strategy"
+    }
+  }
+}

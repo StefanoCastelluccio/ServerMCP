@@ -1,0 +1,33 @@
+{
+  "name": "cast-dashboards-mcp-server",
+  "version": "1.0.0",
+  "description": "MCP server for CAST Dashboards REST API - exposes health results, engineering resources, and application structure data",
+  "main": "build/index.js",
+  "type": "module",
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsx src/index.ts",
+    "start": "node build/index.js",
+    "install-service": "node service-installer.js install",
+    "uninstall-service": "node service-installer.js uninstall"
+  },
+  "keywords": [
+    "mcp",
+    "cast",
+    "dashboards",
+    "rest-api",
+    "model-context-protocol"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.0.4",
+    "axios": "^1.7.9",
+    "node-windows": "^1.0.0-beta.8"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  }
+}

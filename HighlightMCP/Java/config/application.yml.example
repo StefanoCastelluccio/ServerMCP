@@ -1,0 +1,31 @@
+# ---------------------------------------------------------------------------
+#  Highlight MCP Server - local configuration (copy of this file = application.yml)
+#  Restart the service after any change:  restart.bat
+#  Protect this file: only the service account / administrators should read it.
+# ---------------------------------------------------------------------------
+server:
+  port: 8765
+  address: 127.0.0.1      # 0.0.0.0 to accept remote agents (then set highlight.security.api-key!)
+
+highlight:
+  # Highlight REST API root. {domain} is replaced at each call with the value of the "domain" HTTP header
+  # sent by the MCP client (e.g. header  domain: acme  ->  https://acme.casthighlight.com/WS2).
+  # Without the placeholder (e.g. https://rpa.casthighlight.com/WS2) the header is not needed.
+  base-url: https://{domain}.casthighlight.com/WS2
+
+  # --- Credentials used by the server to call Highlight (choose ONE) -------------------
+  token: ""               # recommended: Highlight user token (API/CLI token)
+  # username: "you@company.com"
+  # password: ""
+
+  # --- Safety --------------------------------------------------------------------------
+  allow-write: false      # true = highlight_call_api may POST/PUT/PATCH
+  allow-delete: false     # true (+ allow-write) = highlight_call_api may DELETE
+
+  security:
+    api-key: ""           # when set, MCP clients must send "Authorization: Bearer <api-key>"
+    allowed-origins: []
+
+  # proxy-host: proxy.corp.local
+  # proxy-port: 8080
+  # spec-file: C:/highlight/swagger.json   # offline copy of the API spec for highlight_search_api
